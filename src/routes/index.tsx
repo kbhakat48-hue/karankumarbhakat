@@ -26,7 +26,7 @@ import {
   Layers,
   ChevronDown,
 } from "lucide-react";
-import karanPhoto from "@/assets/karan.jpg";
+import karanPhoto from "@/assets/karan.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -298,7 +298,7 @@ function Portfolio() {
               <div className="absolute inset-3 rounded-full bg-gradient-to-br from-neon-purple to-neon-cyan p-1 glow-purple">
                 <div className="animate-float h-full w-full overflow-hidden rounded-full bg-background">
                   <img
-                    src={karanPhoto}
+                    src={karanPhoto.url}
                     alt="Karan Kumar Bhakat"
                     width={896}
                     height={1024}
