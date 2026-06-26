@@ -26,7 +26,7 @@ import {
   Layers,
   ChevronDown,
 } from "lucide-react";
-import karanPhoto from "@/assets/karan.jpg";
+import karanPhoto from "@/assets/karan.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
