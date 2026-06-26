@@ -298,7 +298,7 @@ function Portfolio() {
               <div className="absolute inset-3 rounded-full bg-gradient-to-br from-neon-purple to-neon-cyan p-1 glow-purple">
                 <div className="animate-float h-full w-full overflow-hidden rounded-full bg-background">
                   <img
-                    src={karanPhoto}
+                    src={karanPhoto.url}
                     alt="Karan Kumar Bhakat"
                     width={896}
                     height={1024}
