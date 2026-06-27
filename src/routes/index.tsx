@@ -689,10 +689,21 @@ function Portfolio() {
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon-purple to-neon-cyan px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-neon-purple/30 transition hover:scale-[1.02]"
+                disabled={sending}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon-purple to-neon-cyan px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-neon-purple/30 transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message <ArrowRight className="h-4 w-4" />
+                {sending ? "Sending…" : "Send Message"} <ArrowRight className="h-4 w-4" />
               </button>
+              {sendStatus === "success" && (
+                <p className="text-sm font-medium text-emerald-500">
+                  Thanks! Your message has been sent.
+                </p>
+              )}
+              {sendStatus === "error" && (
+                <p className="text-sm font-medium text-red-500">
+                  Something went wrong. Please try again or email me directly.
+                </p>
+              )}
             </form>
           </Reveal>
         </div>
