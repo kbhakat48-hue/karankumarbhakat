@@ -149,6 +149,8 @@ function Portfolio() {
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendStatus, setSendStatus] = useState<null | "success" | "error">(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
