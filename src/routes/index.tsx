@@ -640,10 +640,10 @@ function Portfolio() {
           <Reveal>
             <div className="space-y-3">
               {[
-                { icon: Mail, label: "Email", value: "karan@example.com", href: "mailto:karan@example.com" },
-                { icon: Github, label: "GitHub", value: "github.com/karanbhakat", href: "#" },
-                { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/karanbhakat", href: "#" },
-                { icon: Phone, label: "Phone", value: "+91 — — — —", href: "#" },
+                { icon: Mail, label: "Email", value: "kbhakat48@gmail.com", href: "mailto:kbhakat48@gmail.com" },
+                { icon: Github, label: "GitHub", value: "github.com/kbhakat48-hue", href: "https://github.com/kbhakat48-hue" },
+                { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/", href: "https://www.linkedin.com/in/" },
+                { icon: Phone, label: "Phone", value: "+91 91426 33354", href: "tel:+919142633354" },
               ].map((c) => (
                 <a
                   key={c.label}
@@ -721,13 +721,18 @@ function Portfolio() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {[Github, Linkedin, Mail].map((Icon, i) => (
+            {[
+              { Icon: Github, href: "https://github.com/kbhakat48-hue", label: "GitHub" },
+              { Icon: Linkedin, href: "https://www.linkedin.com/in/", label: "LinkedIn" },
+              { Icon: Mail, href: "mailto:kbhakat48@gmail.com", label: "Email" },
+            ].map((social, i) => (
               <a
                 key={i}
-                href="#"
+                href={social.href}
+                aria-label={social.label}
                 className="grid h-10 w-10 place-items-center rounded-full border border-border transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
               >
-                <Icon className="h-4 w-4" />
+                <social.Icon className="h-4 w-4" />
               </a>
             ))}
           </div>
