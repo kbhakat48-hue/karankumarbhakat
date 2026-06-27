@@ -174,14 +174,32 @@ function Portfolio() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(String(f.get("subject") || "Hello Karan"));
-    const body = encodeURIComponent(
-      `${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`,
-    );
-    window.location.href = `mailto:karan@example.com?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setSending(true);
+    setSendStatus(null);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: String(f.get("name") || ""),
+          from_email: String(f.get("email") || ""),
+          subject: String(f.get("subject") || "Hello Karan"),
+          message: String(f.get("message") || ""),
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      setSendStatus("success");
+      form.reset();
+    } catch (err) {
+      console.error("EmailJS error", err);
+      setSendStatus("error");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
