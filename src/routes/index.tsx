@@ -27,6 +27,11 @@ import {
   ChevronDown,
 } from "lucide-react";
 import karanPhoto from "@/assets/karan.png.asset.json";
+import emailjs from "@emailjs/browser";
+
+const EMAILJS_SERVICE_ID = "service_5f1ijrg";
+const EMAILJS_TEMPLATE_ID = "template_qmw75il";
+const EMAILJS_PUBLIC_KEY = "aLHIFcA8DtUkT1qxV";
 
 export const Route = createFileRoute("/")({
   head: () => ({
